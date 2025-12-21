@@ -4,27 +4,29 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        ArrayList<Integer> ar = new ArrayList<>();
-        ar.add(3);
-        System.out.println(ar);
+        class Solution {
+            static boolean isSubsetSum(int arr[], int sum, int i, int [][]mem){
+                if(sum == 0)
+                    return true;
 
-        Map<Integer,Integer> mp = new HashMap<>();
-        mp.put(1,1);
-        mp.put(111,1);
-        mp.put(3,1);
-        mp.put(4,1);
+                if(i >= arr.length || sum < 0)
+                    return false;
 
-        Map<Integer,Integer> mp2 = new HashMap<>();
-        mp2.put(1,1);
-        mp2.put(111,1);
-        mp2.put(3,1);
-        mp2.put(4,1);
+                if(mem[i][sum] != -1)
+                    return mem[i][sum] == 1 ? true : false;
 
-        System.out.println(mp == mp2);
-        System.out.println(mp.equals(mp2));
-
-        Set<Integer> set = new HashSet<>();
-        set.add(1);
+                boolean val = isSubsetSum(arr, sum - arr[i], i + 1, mem) || isSubsetSum(arr, sum, i + 1,mem);
+                mem[i][sum] = val ? 1 : 0;
+                return val;
+            }
+            static Boolean isSubsetSum(int arr[], int sum) {
+                int n = arr.length;
+                int [][]mem = new int[n + 1][sum + 1];
+                for(var m : mem)
+                    Arrays.fill(m, -1);
+                return isSubsetSum(arr, sum, 0, mem);
+            }
+        }
     }
 }
 
